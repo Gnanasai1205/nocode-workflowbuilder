@@ -1,0 +1,111 @@
+You are an expert full-stack engineer. Build a No-Code / Low-Code Intelligent Workflow Builder web app using the following requirements:
+
+Tech Stack
+
+Frontend: React.js (with React Flow for drag & drop workflow building)
+
+Backend: FastAPI (Python 3.10+)
+
+Database: PostgreSQL (via SQLAlchemy + Alembic)
+
+Vector Store: ChromaDB
+
+Embeddings: OpenAI or Gemini embeddings
+
+LLM: OpenAI GPT / Gemini
+
+Web Search (optional): SerpAPI or Brave
+
+Text Extraction: PyMuPDF
+
+Core Features
+
+Workflow Builder UI
+
+Drag & drop 4 components: User Query, KnowledgeBase, LLM Engine, Output
+
+Connect components visually with React Flow
+
+Config panel for each node (API key, prompt, top_k, etc.)
+
+Validate workflow (must have entry User Query and end Output)
+
+Save/load workflow definition to PostgreSQL
+
+Workflow Execution
+
+Chat modal where users ask questions
+
+Query passes through workflow:
+
+User Query → KnowledgeBase (optional) → LLM Engine → Output
+
+KnowledgeBase: upload PDFs, extract text (PyMuPDF), chunk text, embed with OpenAI/Gemini embeddings, store in ChromaDB, retrieve top_k relevant chunks
+
+LLM Engine: takes query + optional context + optional custom prompt, generates response
+
+Output: shows chat history (stored in DB)
+
+Backend APIs (FastAPI)
+
+POST /upload_document: upload + extract + embed + store in Chroma
+
+POST /workflows: save workflow definition (nodes + edges)
+
+GET /workflows/{id}: retrieve workflow
+
+POST /workflows/{id}/validate: validate workflow
+
+POST /workflows/{id}/execute: run workflow with query, return LLM response
+
+GET /chats?workflow_id=: fetch chat history
+
+Database Schema
+
+Workflows: id, name, description
+
+Nodes: id, workflow_id, type, config (JSONB), position
+
+Edges: workflow_id, from_node, to_node
+
+Documents: filename, metadata
+
+Chat logs: workflow_id, query, response, timestamp
+
+Deliverables
+
+Full source code (frontend + backend) with modular structure
+
+README with setup instructions
+
+Optional: Docker Compose with PostgreSQL + Chroma + Backend + Frontend
+
+Optional: Architecture diagram
+
+Development Notes
+
+Frontend:
+
+Use React Flow for canvas
+
+Four custom node types
+
+Node config panel for editing parameters
+
+Chat modal for user interaction
+
+Backend:
+
+Use SQLAlchemy ORM + Alembic migrations
+
+Services: embeddings, knowledge base, LLM orchestration
+
+Orchestrator: traverse workflow graph, execute in correct order
+
+Security:
+
+Store API keys via env vars
+
+Rate-limit LLM calls
+
+Sanitize user inputs
